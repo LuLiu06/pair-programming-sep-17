@@ -10,7 +10,7 @@ const books = [
     },
     location: "Helsinki",
     salary: 4000,
-    postedDate: new Date("2024-11-10"),
+    postedDate: new Date("2025-11-10"),
   },
   {
     title: "Graphic Designer",
@@ -24,7 +24,7 @@ const books = [
     },
     location: "Remote",
     salary: 4400,
-    postedDate: new Date("2024-11-15"),
+    postedDate: new Date("2025-11-15"),
   },
   {
     title: "Data Scientist",
@@ -37,7 +37,7 @@ const books = [
     },
     location: "Helsinki",
     salary: 5000,
-    postedDate: new Date("2024-10-28"),
+    postedDate: new Date("2025-10-28"),
   },
   {
     title: "HR Manager",
@@ -50,7 +50,7 @@ const books = [
     },
     location: "Espoo",
     salary: 5300,
-    postedDate: new Date("2024-11-05"),
+    postedDate: new Date("2025-11-05"),
   },
   {
     title: "Marketing Specialist",
@@ -63,7 +63,7 @@ const books = [
     },
     location: "Espoo",
     salary: 35000,
-    postedDate: new Date("2024-11-18"),
+    postedDate: new Date("2025-11-18"),
   },
   {
     title: "Electrician",
@@ -77,7 +77,7 @@ const books = [
     },
     location: "Espoo",
     salary: 7000,
-    postedDate: new Date("2024-11-14"),
+    postedDate: new Date("2025-11-14"),
   },
   {
     title: "UX/UI Designer",
@@ -90,7 +90,7 @@ const books = [
     },
     location: "Helsinki",
     salary: 5600,
-    postedDate: new Date("2024-11-12"),
+    postedDate: new Date("2025-11-12"),
   },
   {
     title: "Barista",
@@ -103,7 +103,7 @@ const books = [
     },
     location: "Vantaa",
     salary: 3000,
-    postedDate: new Date("2024-11-17"),
+    postedDate: new Date("2025-11-17"),
   },
   {
     title: "Project Manager",
@@ -116,7 +116,7 @@ const books = [
     },
     location: "Helsinki",
     salary: 7000,
-    postedDate: new Date("2024-11-16"),
+    postedDate: new Date("2025-11-16"),
   },
   {
     title: "Freelance Writer",
@@ -129,7 +129,7 @@ const books = [
     },
     location: "Remote",
     salary: 4800,
-    postedDate: new Date("2024-11-13"),
+    postedDate: new Date("2025-11-13"),
   },
 ];
 
