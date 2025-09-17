@@ -10,12 +10,41 @@ const AddJobPage = () => {
   const [companyName, setCompanyName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactPhone, setContactPhone] = useState("");
+  const [error, setError] = useState(null);
 
   const navigate = useNavigate();
 
-  const submitForm = (e) => {
+  const submitForm = async (e) => {
     e.preventDefault();
-    console.log("AddJobPage");
+    setError(null);
+
+    const newJob = {
+      title,
+      type,
+      location,
+      description,
+      salary,
+      companyName,
+      contactEmail,
+      contactPhone,
+    };
+
+    try {
+      const res = await fetch("http://localhost:4000/api/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newJob),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to add job");
+      }
+
+      
+      navigate("/");
+    } catch (err) {
+      setError(err.message || "Something went wrong");
+    }
   };
 
   return (
@@ -28,12 +57,14 @@ const AddJobPage = () => {
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          required
         />
         <label htmlFor="type">Job type:</label>
         <select
           id="type"
           value={type}
           onChange={(e) => setType(e.target.value)}
+          required
         >
           <option value="" disabled>
             Select job type
@@ -54,6 +85,7 @@ const AddJobPage = () => {
           type="text"
           value={companyName}
           onChange={(e) => setCompanyName(e.target.value)}
+          required
         />
         <label htmlFor="contactEmail">Contact Email:</label>
         <input
@@ -75,15 +107,17 @@ const AddJobPage = () => {
           type="text"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
+          required
         />
         <label htmlFor="salary">Salary:</label>
         <input
           id="salary"
-          type="text"
+          type="number"
           value={salary}
           onChange={(e) => setSalary(e.target.value)}
         />
         <button type="submit">Add Job</button>
+        {error && <p style={{ color: "red" }}>{error}</p>}
       </form>
     </div>
   );

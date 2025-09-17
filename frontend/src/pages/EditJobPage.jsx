@@ -13,43 +13,67 @@ const EditJobPage = () => {
   const [contactPhone, setContactPhone] = useState("");
   const [location, setLocation] = useState("");
   const [salary, setSalary] = useState("");
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchJob = async () => {
       try {
-        const res = await fetch(`/api/jobs/${id}`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-        if (!res.ok) {
-          throw new Error("Failed to fetch job");
-        }
+        const res = await fetch(`http://localhost:4000/api/jobs/${id}`);
+        if (!res.ok) throw new Error("Failed to fetch job");
         const data = await res.json();
+
         setTitle(data.title);
         setType(data.type);
         setDescription(data.description);
-        setCompanyName(data.company.name);
-        setContactEmail(data.company.contactEmail);
-        setContactPhone(data.company.contactPhone);
+        setCompanyName(data.companyName || data.company?.name || "");
+        setContactEmail(data.contactEmail || data.company?.contactEmail || "");
+        setContactPhone(data.contactPhone || data.company?.contactPhone || "");
         setLocation(data.location);
         setSalary(data.salary);
       } catch (error) {
-        console.log("Error fetching data", error);
+        setError(error.message || "Error fetching data");
       }
     };
     fetchJob();
   }, [id]);
 
-  const submitForm = (e) => {
+  const submitForm = async (e) => {
     e.preventDefault();
-    console.log("EditJobPage");
+    setError(null);
+
+    // 构造更新对象（字段需和后端 schema 对应）
+    const updatedJob = {
+      title,
+      type,
+      description,
+      companyName,
+      contactEmail,
+      contactPhone,
+      location,
+      salary,
+    };
+
+    try {
+      const res = await fetch(`http://localhost:4000/api/jobs/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedJob),
+      });
+      if (!res.ok) throw new Error("Failed to update job");
+      // 更新成功后跳回 job 详情页
+      navigate(`/jobs/${id}`);
+    } catch (error) {
+      setError(error.message || "Update failed");
+    }
   };
 
   const cancelEdit = () => {
-    console.log("cancelEdit");
+    navigate(`/jobs/${id}`);
   };
+
+  if (error) {
+    return <div style={{ color: "red" }}>{error}</div>;
+  }
 
   return (
     <div className="create">
@@ -67,12 +91,11 @@ const EditJobPage = () => {
           <option value="Remote">Remote</option>
           <option value="Internship">Internship</option>
         </select>
-
         <label>Job Description:</label>
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-        ></textarea>
+        />
         <label>Company Name:</label>
         <input
           value={companyName}
@@ -96,6 +119,7 @@ const EditJobPage = () => {
         <button type="button" onClick={cancelEdit}>
           Cancel
         </button>
+        {error && <p style={{ color: "red" }}>{error}</p>}
       </form>
     </div>
   );
